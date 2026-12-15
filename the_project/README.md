@@ -13,6 +13,6 @@ PORT=3000 node index.js
 ```bash
 docker build -t todo-app:1.2 .
 k3d image import todo-app:1.2 -c k3s-default
-kubectl create deployment todo-app-dep --image=todo-app:1.2
-kubectl logs -l app=todo-app-dep
+kubectl apply -f manifests/deployment.yaml
+kubectl logs -l app=todo-app
 ```
