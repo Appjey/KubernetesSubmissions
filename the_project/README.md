@@ -10,16 +10,21 @@ PORT=3000 node index.js
 
 ## Deploying to Kubernetes (k3d)
 
+Create cluster with port mappings for NodePort (`8082 -> 30080`) and Ingress (`8081 -> 80`):
+
+```bash
+k3d cluster create --port 8082:30080@agent:0 -p 8081:80@loadbalancer --agents 2
+```
+
+Build, import, and apply manifests:
+
 ```bash
 docker build -t todo-app:1.5 .
 k3d image import todo-app:1.5 -c k3s-default
-kubectl apply -f manifests/deployment.yaml
-kubectl logs -l app=todo-app
+kubectl apply -f manifests/
+kubectl get svc,pods
 ```
 
-## Accessing via port-forward
+## Accessing via NodePort Service
 
-```bash
-kubectl port-forward deployment/todo-app-dep 3003:3000
-# Open http://localhost:3003 in a browser
-```
+Open http://localhost:8082 in a browser.
