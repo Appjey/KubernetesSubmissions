@@ -13,6 +13,6 @@ node index.js
 ```bash
 docker build -t log-output:1.1 .
 k3d image import log-output:1.1 -c k3s-default
-kubectl create deployment log-output-dep --image=log-output:1.1
-kubectl logs -f -l app=log-output-dep
+kubectl apply -f manifests/deployment.yaml
+kubectl logs -f -l app=log-output
 ```
