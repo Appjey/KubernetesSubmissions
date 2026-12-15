@@ -14,8 +14,10 @@ spec:
     spec:
       containers:
         - name: todo-app
-          image: todo-app:1.2
+          image: todo-app:1.5
           imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
           env:
             - name: PORT
               value: "3000"
